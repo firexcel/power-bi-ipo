@@ -9,6 +9,10 @@
       {
         "name": "PBI_ProTooling",
         "value": "[\"DevMode\"]"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"firexcel-data-source\"]"
       }
     ],
     "culture": "en-AU",
@@ -29,6 +33,31 @@
       "returnErrorValuesAsNull": true
     },
     "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "firexcel-data-source",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = Folder.Files(\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\"),",
+          "    #\"Filtered Rows\" = Table.SelectRows(Source, each Text.Contains([Extension], \".csv\")),",
+          "    #\"Filtered Rows1\" = Table.SelectRows(#\"Filtered Rows\", each ([Name] <> \"table_date.csv\" and [Name] <> \"view_sales.csv\"))",
+          "in",
+          "    #\"Filtered Rows1\""
+        ],
+        "kind": "m",
+        "lineageTag": "e46928e2-48e9-44bd-bd46-6c3087541d06"
+      }
+    ],
     "sourceQueryCulture": "en-AU"
   }
 }
