@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\"]"
       }
     ],
     "culture": "en-AU",
@@ -55,7 +55,54 @@
           "    #\"Filtered Rows1\""
         ],
         "kind": "m",
-        "lineageTag": "e46928e2-48e9-44bd-bd46-6c3087541d06"
+        "lineageTag": "e46928e2-48e9-44bd-bd46-6c3087541d06",
+        "queryGroup": "input"
+      },
+      {
+        "name": "table_budget",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\\",Name=\"table_budget.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"country_full\", type text}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"budget\", type number}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "3b4db7b2-b31f-4e9f-9c6d-8e021eb684ab",
+        "queryGroup": "process"
+      }
+    ],
+    "queryGroups": [
+      {
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ],
+        "folder": "input"
+      },
+      {
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "1"
+          }
+        ],
+        "folder": "process"
       }
     ],
     "sourceQueryCulture": "en-AU"
