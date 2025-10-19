@@ -48,7 +48,7 @@
         ],
         "expression": [
           "let",
-          "    Source = Folder.Files(\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\"),",
+          "    Source = Folder.Files(file_path),",
           "    #\"Filtered Rows\" = Table.SelectRows(Source, each Text.Contains([Extension], \".csv\")),",
           "    #\"Filtered Rows1\" = Table.SelectRows(#\"Filtered Rows\", each ([Name] <> \"table_date.csv\" and [Name] <> \"view_sales.csv\"))",
           "in",
@@ -73,7 +73,7 @@
         "expression": [
           "let",
           "    Source = #\"firexcel-data-source\",",
-          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\\",Name=\"table_budget.csv\"]}[Content],",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_budget.csv\"]}[Content],",
           "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
           "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"country_full\", type text}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"budget\", type number}})",
