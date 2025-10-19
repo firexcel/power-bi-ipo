@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "firexcel power bi ipo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eb70e439-f807-41e9-91d2-283c34238673"
+  }
+}
