@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\"]"
       }
     ],
     "culture": "en-AU",
@@ -74,7 +74,7 @@
           "let",
           "    Source = #\"firexcel-data-source\",",
           "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_budget.csv\"]}[Content],",
-          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
           "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"country_full\", type text}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"budget\", type number}})",
           "in",
@@ -101,6 +101,32 @@
         "kind": "m",
         "lineageTag": "8ca6f093-e073-4543-9030-5e649a853ea1",
         "queryGroup": "parameter"
+      },
+      {
+        "name": "table_currency_exchange",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_currency_exchange.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"from_currency\", type text}, {\"to_currency\", type text}, {\"exchange\", type number}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "b5d7aa80-aba8-42f2-9c8e-590eb2126814",
+        "queryGroup": "process"
       }
     ],
     "queryGroups": [
