@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\"]"
       }
     ],
     "culture": "en-AU",
@@ -83,6 +83,24 @@
         "kind": "m",
         "lineageTag": "3b4db7b2-b31f-4e9f-9c6d-8e021eb684ab",
         "queryGroup": "process"
+      },
+      {
+        "name": "file_path",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "description": "file path for the data source",
+        "expression": "\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\\" meta [IsParameterQuery=true, List={\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\\"}, DefaultValue=\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\\", Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "8ca6f093-e073-4543-9030-5e649a853ea1",
+        "queryGroup": "parameter"
       }
     ],
     "queryGroups": [
@@ -90,7 +108,7 @@
         "annotations": [
           {
             "name": "PBI_QueryGroupOrder",
-            "value": "0"
+            "value": "1"
           }
         ],
         "folder": "input"
@@ -99,10 +117,19 @@
         "annotations": [
           {
             "name": "PBI_QueryGroupOrder",
-            "value": "1"
+            "value": "2"
           }
         ],
         "folder": "process"
+      },
+      {
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "0"
+          }
+        ],
+        "folder": "parameter"
       }
     ],
     "sourceQueryCulture": "en-AU"
