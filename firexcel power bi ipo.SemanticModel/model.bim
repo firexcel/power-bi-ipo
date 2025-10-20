@@ -519,6 +519,13 @@
         "fromTable": "product",
         "toColumn": "sub_category_ID",
         "toTable": "category"
+      },
+      {
+        "name": "7f702a1d-bc43-428d-9bff-26e92bb02aa2",
+        "fromColumn": "order_date",
+        "fromTable": "order",
+        "toColumn": "date",
+        "toTable": "calendar"
       }
     ],
     "sourceQueryCulture": "en-AU",
@@ -1897,7 +1904,7 @@
             "formatString": "0",
             "lineageTag": "2961395b-3188-4804-86b3-2b1c13d1d176",
             "sourceColumn": "year",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "month_no",
@@ -1911,7 +1918,7 @@
             "formatString": "0",
             "lineageTag": "1204dabb-0f51-48ec-a7cb-ff8021e2c152",
             "sourceColumn": "month_no",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "month_name",
@@ -1944,7 +1951,7 @@
             "formatString": "0",
             "lineageTag": "e61e69e8-1c72-4f09-b3dc-68817ccd6048",
             "sourceColumn": "day",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           }
         ],
         "dataCategory": "Time",
