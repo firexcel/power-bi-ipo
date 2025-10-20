@@ -8,7 +8,7 @@
       },
       {
         "name": "PBI_ProTooling",
-        "value": "[\"DevMode\"]"
+        "value": "[\"DevMode\",\"CalcGroup\"]"
       },
       {
         "name": "PBI_QueryOrder",
@@ -33,6 +33,7 @@
       "returnErrorValuesAsNull": true
     },
     "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
     "expressions": [
       {
         "name": "firexcel-data-source",
@@ -1638,6 +1639,57 @@
                 "    Source"
               ],
               "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Time Intelligence",
+        "calculationGroup": {
+          "calculationItems": [
+            {
+              "name": "Calculation item",
+              "expression": "SELECTEDMEASURE()"
+            }
+          ]
+        },
+        "columns": [
+          {
+            "name": "Time Calculation",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "63b6958b-b8b0-458d-adc9-983521004cf7",
+            "sortByColumn": "Ordinal",
+            "sourceColumn": "Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ordinal",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e040e03b-6b2b-4ca6-9d23-20875d173513",
+            "sourceColumn": "Ordinal",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "c9483dee-6e8c-4fda-9f8a-2c85f0a4bd3e",
+        "partitions": [
+          {
+            "name": "Time Intelligence",
+            "mode": "import",
+            "source": {
+              "type": "calculationGroup"
             }
           }
         ]
