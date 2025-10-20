@@ -2023,6 +2023,16 @@
                 "    DATESYTD('calendar'[date])",
                 ")"
               ]
+            },
+            {
+              "name": "sply",
+              "expression": [
+                "",
+                "CALCULATE(",
+                "    SELECTEDMEASURE(),",
+                "    SAMEPERIODLASTYEAR('calendar'[date])",
+                ")"
+              ]
             }
           ]
         },
