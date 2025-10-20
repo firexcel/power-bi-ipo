@@ -2441,6 +2441,23 @@
               ")"
             ],
             "lineageTag": "32eaab1a-297b-466b-8777-747c8bac4dee"
+          },
+          {
+            "name": "Actual Sales (converted)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "",
+              "SUMX(",
+              "    order_detail,",
+              "    order_detail[quantity] * order_detail[unit_price] * RELATED(currency_exchange[exchange])",
+              ")"
+            ],
+            "lineageTag": "8ae66112-11fa-4200-a088-f7390df45784"
           }
         ],
         "partitions": [
