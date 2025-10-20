@@ -2408,6 +2408,27 @@
             ],
             "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
             "lineageTag": "1348d88f-d3d5-488c-a5ab-77d485e8204c"
+          },
+          {
+            "name": "Budget Sales (modified)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    [Budget Sales],",
+              "    CROSSFILTER(",
+              "        year_month[year_month_ID], ",
+              "        'calendar'[year_month_ID], ",
+              "        Both",
+              "    )",
+              ")"
+            ],
+            "lineageTag": "32eaab1a-297b-466b-8777-747c8bac4dee"
           }
         ],
         "partitions": [
