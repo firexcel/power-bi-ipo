@@ -1,5 +1,5 @@
 {
-  "compatibilityLevel": 1550,
+  "compatibilityLevel": 1567,
   "model": {
     "annotations": [
       {
@@ -1864,10 +1864,14 @@
               {
                 "name": "UnderlyingDateTimeDataType",
                 "value": "Date"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isDateTimeCustom\":true}"
               }
             ],
             "dataType": "dateTime",
-            "formatString": "Long Date",
+            "formatString": "dd/mm/yyyy",
             "isKey": true,
             "lineageTag": "b491fa17-2480-40e4-8b4b-15f571982b15",
             "sourceColumn": "date",
@@ -1909,8 +1913,14 @@
                 "value": "Automatic"
               }
             ],
+            "changedProperties": [
+              {
+                "property": "SortByColumn"
+              }
+            ],
             "dataType": "string",
             "lineageTag": "0040d80b-dc4c-4ca0-a7e5-9fc897ebc549",
+            "sortByColumn": "month_no",
             "sourceColumn": "month_name",
             "summarizeBy": "none"
           },
