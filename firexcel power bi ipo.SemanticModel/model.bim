@@ -1868,6 +1868,7 @@
             ],
             "dataType": "dateTime",
             "formatString": "Long Date",
+            "isKey": true,
             "lineageTag": "b491fa17-2480-40e4-8b4b-15f571982b15",
             "sourceColumn": "date",
             "summarizeBy": "none"
@@ -1928,6 +1929,7 @@
             "summarizeBy": "sum"
           }
         ],
+        "dataCategory": "Time",
         "lineageTag": "dea21d2d-5351-47ff-ae57-857a9bf446c9",
         "partitions": [
           {
