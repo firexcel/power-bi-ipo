@@ -2330,6 +2330,18 @@
             ],
             "formatString": "0",
             "lineageTag": "e52e0496-1be6-489e-b674-b13408edcccf"
+          },
+          {
+            "name": "Actual Sales",
+            "expression": [
+              "",
+              "SUMX(",
+              "    order_detail,",
+              "    order_detail[quantity] * order_detail[unit_price]",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "lineageTag": "48a5f1bb-e2ab-44bb-8619-da4d35abcf13"
           }
         ],
         "partitions": [
