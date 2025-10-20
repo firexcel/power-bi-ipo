@@ -2319,6 +2319,19 @@
           }
         ],
         "lineageTag": "9dc077ed-dede-42c5-9886-a0fc165aea59",
+        "measures": [
+          {
+            "name": "Total Qty Sold",
+            "expression": [
+              "",
+              "SUM(",
+              "    order_detail[quantity]",
+              ")"
+            ],
+            "formatString": "0",
+            "lineageTag": "e52e0496-1be6-489e-b674-b13408edcccf"
+          }
+        ],
         "partitions": [
           {
             "name": "measure_table",
