@@ -529,6 +529,13 @@
         "fromTable": "order",
         "toColumn": "date",
         "toTable": "calendar"
+      },
+      {
+        "name": "dbf6b250-ad97-a874-45a8-b220258d46da",
+        "fromColumn": "date_currency_ID",
+        "fromTable": "order",
+        "toColumn": "date_currency_ID",
+        "toTable": "currency_exchange"
       }
     ],
     "sourceQueryCulture": "en-AU",
@@ -695,7 +702,7 @@
             "dataType": "double",
             "lineageTag": "a50cfa3d-5233-4aea-8573-7acdd6386420",
             "sourceColumn": "exchange",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "date_currency_ID",
