@@ -2033,6 +2033,35 @@
                 "    SAMEPERIODLASTYEAR('calendar'[date])",
                 ")"
               ]
+            },
+            {
+              "name": "yoy",
+              "expression": [
+                "",
+                "SELECTEDMEASURE() - ",
+                "CALCULATE(",
+                "    SELECTEDMEASURE(),",
+                "    SAMEPERIODLASTYEAR('calendar'[date])",
+                ")"
+              ]
+            },
+            {
+              "name": "yoy %",
+              "expression": [
+                "",
+                "VAR cur = SELECTEDMEASURE()",
+                "VAR pre = CALCULATE(",
+                "            SELECTEDMEASURE(), ",
+                "            SAMEPERIODLASTYEAR('calendar'[date])",
+                "        )",
+                "VAR dif = cur - pre",
+                "",
+                "RETURN",
+                "    DIVIDE(",
+                "        dif,",
+                "        pre",
+                "    )"
+              ]
             }
           ]
         },
