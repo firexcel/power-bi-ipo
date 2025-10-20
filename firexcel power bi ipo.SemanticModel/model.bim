@@ -2310,6 +2310,7 @@
             ],
             "dataType": "string",
             "isDataTypeInferred": true,
+            "isHidden": true,
             "isNameInferred": true,
             "lineageTag": "5f807aec-69b6-4b4e-9a89-1f9e88267bf5",
             "sourceColumn": "[Measure Name]",
