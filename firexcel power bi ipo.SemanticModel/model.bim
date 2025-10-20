@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"customer\",\"store\",\"product\",\"category\",\"order\",\"order_detail\"]"
       }
     ],
     "culture": "en-AU",
@@ -362,8 +362,1286 @@
           }
         ],
         "folder": "parameter"
+      },
+      {
+        "annotations": [
+          {
+            "name": "PBI_QueryGroupOrder",
+            "value": "3"
+          }
+        ],
+        "folder": "output"
       }
     ],
-    "sourceQueryCulture": "en-AU"
+    "sourceQueryCulture": "en-AU",
+    "tables": [
+      {
+        "name": "budget",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "country_full",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "de8ef8fe-6bbc-4143-9973-ee2f4db6480d",
+            "sourceColumn": "country_full",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "dba9aaa3-3b13-4366-ba2b-80c2c7721b91",
+            "sourceColumn": "year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4fa00fa9-0f20-4bc2-9973-d15a596ce2f9",
+            "sourceColumn": "month",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "budget",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "ff9317c4-55eb-40e9-81f7-3211748fec32",
+            "sourceColumn": "budget",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "3509da5a-918e-46f1-b360-0c16c88a89a0",
+        "partitions": [
+          {
+            "name": "budget",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_budget",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "currency_exchange",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "2f4e2971-152a-4e7a-b7f6-b1c96a2fef42",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "from_currency",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9c31d3ee-38cd-4f10-b2ef-af3b51deda95",
+            "sourceColumn": "from_currency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "to_currency",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d38c6a2b-346b-4207-b549-01a58469dfd2",
+            "sourceColumn": "to_currency",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "exchange",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "a50cfa3d-5233-4aea-8573-7acdd6386420",
+            "sourceColumn": "exchange",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "839d3f19-f74e-424c-b226-9eed18b9832c",
+        "partitions": [
+          {
+            "name": "currency_exchange",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_currency_exchange",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "customer",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "customer_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "14e15968-80c2-4bd1-8131-45887322097c",
+            "sourceColumn": "customer_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "geo_area_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a001013b-cc25-4fef-a0b4-7e7ba607aa0d",
+            "sourceColumn": "geo_area_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "start_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "7a41ad54-9a33-4282-8431-e0c0186d36b7",
+            "sourceColumn": "start_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "end_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "684be7e5-0484-4ca9-9a1d-d6e1fb58c673",
+            "sourceColumn": "end_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "continent",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c3e76dbe-75e8-405e-8538-8c8c17bcd13e",
+            "sourceColumn": "continent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "gender",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5d8e8208-6be7-406b-9372-b53b707cce95",
+            "sourceColumn": "gender",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "title",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1afabb75-86f1-45b0-b13b-f199e78fcf5a",
+            "sourceColumn": "title",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "given_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "55cf1026-1f59-4fa5-b5e9-f5d97074bbb5",
+            "sourceColumn": "given_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "middle_initial",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3a7f609f-4f6c-4b3b-8f76-0da3bdea1b6a",
+            "sourceColumn": "middle_initial",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "surname",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "27604cc9-9c82-47b0-864c-e8ecb508fcd0",
+            "sourceColumn": "surname",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stree_address",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a826e072-ee5a-4b70-b921-19fa3e59fe04",
+            "sourceColumn": "stree_address",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7578cab0-1027-403e-ab2a-d8503aa56ee4",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "155ae7b5-a6d8-4138-8123-89ee9c7797d5",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state_full",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8f3819a0-3f3a-4012-821b-e0844d45ac8e",
+            "sourceColumn": "state_full",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "80a32012-c48c-4bf1-ab87-a477c11456f9",
+            "sourceColumn": "country",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_full",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ba03fae5-781e-4721-9561-8f46e575bef6",
+            "sourceColumn": "country_full",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "birthday",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "971fb565-4f91-48e4-b074-490c10f2189a",
+            "sourceColumn": "birthday",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e62a08fd-9886-4b40-82cc-0c1131fd4f5a",
+            "sourceColumn": "age",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "occupation",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "fee2bdce-843f-4476-967d-388e5f86bd91",
+            "sourceColumn": "occupation",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "company",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "59f8e7fc-9185-4e0b-88d3-e594b2160edb",
+            "sourceColumn": "company",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "vehicle",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "7be5697f-ef45-423f-92e0-d4601fb6bd93",
+            "sourceColumn": "vehicle",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "latitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "c9ef20bf-2f8c-4ed2-beb8-4a1dd56e9ebb",
+            "sourceColumn": "latitude",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "longitude",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "b2c56d2b-5095-4341-9532-5adb247c763f",
+            "sourceColumn": "longitude",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "470444b1-e9b3-4da8-87fa-a2f40e396a01",
+        "partitions": [
+          {
+            "name": "customer",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_customer",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "store",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "store_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "02b40285-1fcd-4bfe-9482-7996e2255a7d",
+            "sourceColumn": "store_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "store_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "01dac940-e0a0-4d82-b5d0-95beebdb995a",
+            "sourceColumn": "store_code",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "geo_area_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c7f0e224-c60e-49fb-88cd-b7dc70296124",
+            "sourceColumn": "geo_area_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "country_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "519cceea-b889-46cb-b975-857dcaa4ecbf",
+            "sourceColumn": "country_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6ceb6646-91a9-4154-90c1-522d2101789c",
+            "sourceColumn": "country_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "state",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8f5a06c3-1864-4060-b22f-76fe135893c4",
+            "sourceColumn": "state",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "open_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "b4fb87e3-1925-4aed-ae8d-068dd48d7e50",
+            "sourceColumn": "open_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "close_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "f871c609-c6fd-4b96-a60b-e836dc59639d",
+            "sourceColumn": "close_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "description",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3756bdfc-872b-42c0-8256-6535cbfd006a",
+            "sourceColumn": "description",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "square_metres",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "0f9f0791-11be-4315-9070-bc1fe88e5d5b",
+            "sourceColumn": "square_metres",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "status",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "0a6edb84-87e1-4adb-81e0-6db14b0565eb",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "0e879c5f-c41e-41fe-ba36-d6787acefc5d",
+        "partitions": [
+          {
+            "name": "store",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_store",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "product",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "product_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "596419f4-83dc-4d5b-ac8a-3bc5b94c2f67",
+            "sourceColumn": "product_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "product_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "68ff7e12-b7e3-46d5-8c28-975ab0a773fd",
+            "sourceColumn": "product_code",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "product_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5b2054ae-862c-40d1-bb9a-63f717d1333e",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "manufacturer",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "bd05ae31-095f-47df-b2c7-df52fe4eb839",
+            "sourceColumn": "manufacturer",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "brand",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6b2cbca3-2473-4fe0-88f9-76377fede45e",
+            "sourceColumn": "brand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "color",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "cabae5c4-cd2d-43b1-b0f0-6f9871ddb88c",
+            "sourceColumn": "color",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weight_unit",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1dac7105-c768-447c-864c-4c0bdc27ce96",
+            "sourceColumn": "weight_unit",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "weight",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "fcd099cd-1b86-4c7e-83f1-1e7d51eff42d",
+            "sourceColumn": "weight",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "cost",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "0c93da5e-cd50-4f8b-97c5-e8ed48ddafda",
+            "sourceColumn": "cost",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "price",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "061080c3-8a14-4d51-adc7-15de9cafecdc",
+            "sourceColumn": "price",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "sub_category",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "8cc58b41-c9f1-478a-b9ae-a899afcbb25e",
+            "sourceColumn": "sub_category",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "fe1dcc93-87a3-4774-b4d4-dd8b56621041",
+        "partitions": [
+          {
+            "name": "product",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_product",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "sub_category_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "77303eeb-6109-42e3-a23b-93f892558cdc",
+            "sourceColumn": "sub_category_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "category_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "362fbed8-0ca2-4bad-8b4d-38f20b6fb6d0",
+            "sourceColumn": "category_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "sub_category_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "74afa327-926c-46ba-a520-577071a224df",
+            "sourceColumn": "sub_category_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "category_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ece4430a-eaa2-4a2c-a280-0797c72a6356",
+            "sourceColumn": "category_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "d7de916a-9fa8-4cec-bfb2-c3b9882c7149",
+        "partitions": [
+          {
+            "name": "category",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_category",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "order",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "order_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4178f383-87de-4902-a1ab-0fb314030df6",
+            "sourceColumn": "order_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "customer_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b938ebbd-e8cd-4b8e-b365-acb5c4d62925",
+            "sourceColumn": "customer_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "store_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "9e212d00-a46c-472d-ba52-c6cc0973be79",
+            "sourceColumn": "store_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "order_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "606ab1b9-48c9-4d22-83bf-51d530b950c1",
+            "sourceColumn": "order_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivery_date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "4c62ac6a-75ae-4c00-94f6-c21fb0524071",
+            "sourceColumn": "delivery_date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "currency_code",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f04face0-38b6-4896-b02b-3077261a5baa",
+            "sourceColumn": "currency_code",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "16d386df-d391-4bd5-8c67-735b5dc28881",
+        "partitions": [
+          {
+            "name": "order",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_order",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "order_detail",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "order_detail_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b14d275c-a78b-4f0a-af86-e46f2e266540",
+            "sourceColumn": "order_detail_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "order_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c2cb7b8c-ff7e-4b60-8afc-abffdcc7fbae",
+            "sourceColumn": "order_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "product_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "92fb597c-99f9-494c-87e9-a6231cea7323",
+            "sourceColumn": "product_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "quantity",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3cfd890e-9bd3-4766-8d9e-6d573b9356e8",
+            "sourceColumn": "quantity",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "unit_price",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "62fe73cb-fb7f-472e-8ef3-2ffaa5dab3bd",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "net_price",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "2a8ac9e1-f324-4eba-9057-5c2352d29549",
+            "sourceColumn": "net_price",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "unit_cost",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "52e4e0de-ed68-4440-ae90-2e4e251dd383",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "11bd6059-1511-4adc-b0ee-0aafa53099ca",
+        "partitions": [
+          {
+            "name": "order_detail",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_order_detail",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
   }
 }
