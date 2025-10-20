@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 943,
+        "x": 0,
         "y": 0
       },
       "nodes": [
         {
           "location": {
             "x": 0,
-            "y": 62
+            "y": 773.92238037443394
           },
           "nodeIndex": "budget",
           "nodeLineageTag": "3509da5a-918e-46f1-b360-0c16c88a89a0",
@@ -19,12 +19,12 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 1
         },
         {
           "location": {
-            "x": 284,
-            "y": 62
+            "x": 1436.9549365036537,
+            "y": 0
           },
           "nodeIndex": "category",
           "nodeLineageTag": "d7de916a-9fa8-4cec-bfb2-c3b9882c7149",
@@ -32,12 +32,12 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 2
         },
         {
           "location": {
-            "x": 568,
-            "y": 62
+            "x": 360.00533280444688,
+            "y": 772.58208658981266
           },
           "nodeIndex": "currency_exchange",
           "nodeLineageTag": "839d3f19-f74e-424c-b226-9eed18b9832c",
@@ -45,11 +45,11 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 3
         },
         {
           "location": {
-            "x": 852,
+            "x": 693.68298942972388,
             "y": 0
           },
           "nodeIndex": "customer",
@@ -58,12 +58,12 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 1136,
-            "y": 38
+            "x": 641.78207599467578,
+            "y": 462.46009143087679
           },
           "nodeIndex": "order",
           "nodeLineageTag": "16d386df-d391-4bd5-8c67-735b5dc28881",
@@ -71,12 +71,12 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 9
         },
         {
           "location": {
-            "x": 1420,
-            "y": 26
+            "x": 1282.3068967184763,
+            "y": 452.73286218381264
           },
           "nodeIndex": "order_detail",
           "nodeLineageTag": "11bd6059-1511-4adc-b0ee-0aafa53099ca",
@@ -84,11 +84,11 @@
             "height": 248,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 5
         },
         {
           "location": {
-            "x": 1704,
+            "x": 1064.1184213042586,
             "y": 0
           },
           "nodeIndex": "product",
@@ -97,11 +97,11 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 6
         },
         {
           "location": {
-            "x": 1988,
+            "x": 367.64962695522019,
             "y": 0
           },
           "nodeIndex": "store",
@@ -110,23 +110,24 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 2272,
-            "y": 86
+            "x": 1582.2109820392745,
+            "y": 335.521024680126
           },
           "nodeIndex": "Time Intelligence",
+          "nodeLineageTag": "c9483dee-6e8c-4fda-9f8a-2c85f0a4bd3e",
           "size": {
             "height": 128,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 8
         }
       ],
       "name": "All tables",
-      "zoomValue": 100,
+      "zoomValue": 74.610507895672868,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,

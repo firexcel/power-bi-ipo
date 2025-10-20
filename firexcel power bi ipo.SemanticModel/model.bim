@@ -374,6 +374,43 @@
         "folder": "output"
       }
     ],
+    "relationships": [
+      {
+        "name": "eb15db88-4881-b766-ab9f-4b10a81d2d8b",
+        "fromColumn": "customer_ID",
+        "fromTable": "order",
+        "toColumn": "customer_ID",
+        "toTable": "customer"
+      },
+      {
+        "name": "659c10ae-a5ac-7e39-e2a8-0e13eb087dae",
+        "fromColumn": "product_ID",
+        "fromTable": "order_detail",
+        "toColumn": "product_ID",
+        "toTable": "product"
+      },
+      {
+        "name": "0dd935f4-9926-a254-ae21-6c49f7c9a832",
+        "fromColumn": "order_ID",
+        "fromTable": "order_detail",
+        "toColumn": "order_ID",
+        "toTable": "order"
+      },
+      {
+        "name": "48a1afb7-f9cc-1d97-e5de-4cb77153e6a4",
+        "fromColumn": "store_ID",
+        "fromTable": "order",
+        "toColumn": "store_ID",
+        "toTable": "store"
+      },
+      {
+        "name": "d56c9dc3-ec9e-60b9-fff1-810385d3b334",
+        "fromColumn": "sub_category",
+        "fromTable": "product",
+        "toColumn": "sub_category_ID",
+        "toTable": "category"
+      }
+    ],
     "sourceQueryCulture": "en-AU",
     "tables": [
       {
@@ -584,7 +621,7 @@
             "formatString": "0",
             "lineageTag": "14e15968-80c2-4bd1-8131-45887322097c",
             "sourceColumn": "customer_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "geo_area_ID",
@@ -598,7 +635,7 @@
             "formatString": "0",
             "lineageTag": "a001013b-cc25-4fef-a0b4-7e7ba607aa0d",
             "sourceColumn": "geo_area_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "start_date",
@@ -822,7 +859,7 @@
             "formatString": "0",
             "lineageTag": "e62a08fd-9886-4b40-82cc-0c1131fd4f5a",
             "sourceColumn": "age",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "occupation",
@@ -878,7 +915,7 @@
             "dataType": "double",
             "lineageTag": "c9ef20bf-2f8c-4ed2-beb8-4a1dd56e9ebb",
             "sourceColumn": "latitude",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "longitude",
@@ -895,7 +932,7 @@
             "dataType": "double",
             "lineageTag": "b2c56d2b-5095-4341-9532-5adb247c763f",
             "sourceColumn": "longitude",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           }
         ],
         "lineageTag": "470444b1-e9b3-4da8-87fa-a2f40e396a01",
@@ -941,7 +978,7 @@
             "formatString": "0",
             "lineageTag": "02b40285-1fcd-4bfe-9482-7996e2255a7d",
             "sourceColumn": "store_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "store_code",
@@ -955,7 +992,7 @@
             "formatString": "0",
             "lineageTag": "01dac940-e0a0-4d82-b5d0-95beebdb995a",
             "sourceColumn": "store_code",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "geo_area_ID",
@@ -969,7 +1006,7 @@
             "formatString": "0",
             "lineageTag": "c7f0e224-c60e-49fb-88cd-b7dc70296124",
             "sourceColumn": "geo_area_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "country_code",
@@ -1071,7 +1108,7 @@
             "formatString": "0",
             "lineageTag": "0f9f0791-11be-4315-9070-bc1fe88e5d5b",
             "sourceColumn": "square_metres",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           },
           {
             "name": "status",
@@ -1130,7 +1167,7 @@
             "formatString": "0",
             "lineageTag": "596419f4-83dc-4d5b-ac8a-3bc5b94c2f67",
             "sourceColumn": "product_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "product_code",
@@ -1274,7 +1311,7 @@
             "formatString": "0",
             "lineageTag": "8cc58b41-c9f1-478a-b9ae-a899afcbb25e",
             "sourceColumn": "sub_category",
-            "summarizeBy": "sum"
+            "summarizeBy": "none"
           }
         ],
         "lineageTag": "fe1dcc93-87a3-4774-b4d4-dd8b56621041",
@@ -1320,7 +1357,7 @@
             "formatString": "0",
             "lineageTag": "77303eeb-6109-42e3-a23b-93f892558cdc",
             "sourceColumn": "sub_category_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "category_ID",
@@ -1334,7 +1371,7 @@
             "formatString": "0",
             "lineageTag": "362fbed8-0ca2-4bad-8b4d-38f20b6fb6d0",
             "sourceColumn": "category_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "sub_category_name",
@@ -1406,7 +1443,7 @@
             "formatString": "0",
             "lineageTag": "4178f383-87de-4902-a1ab-0fb314030df6",
             "sourceColumn": "order_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "customer_ID",
@@ -1420,7 +1457,7 @@
             "formatString": "0",
             "lineageTag": "b938ebbd-e8cd-4b8e-b365-acb5c4d62925",
             "sourceColumn": "customer_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "store_ID",
@@ -1434,7 +1471,7 @@
             "formatString": "0",
             "lineageTag": "9e212d00-a46c-472d-ba52-c6cc0973be79",
             "sourceColumn": "store_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "order_date",
@@ -1543,7 +1580,7 @@
             "formatString": "0",
             "lineageTag": "c2cb7b8c-ff7e-4b60-8afc-abffdcc7fbae",
             "sourceColumn": "order_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "product_ID",
@@ -1557,7 +1594,7 @@
             "formatString": "0",
             "lineageTag": "92fb597c-99f9-494c-87e9-a6231cea7323",
             "sourceColumn": "product_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "quantity",
