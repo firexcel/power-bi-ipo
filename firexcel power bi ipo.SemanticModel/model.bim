@@ -2307,6 +2307,11 @@
             "value": "Table"
           }
         ],
+        "changedProperties": [
+          {
+            "property": "IsHidden"
+          }
+        ],
         "columns": [
           {
             "name": "year_month_ID",
@@ -2316,12 +2321,19 @@
                 "value": "Automatic"
               }
             ],
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
             "dataType": "string",
+            "isHidden": true,
             "lineageTag": "c2ce09a9-d9cb-46c2-8558-459d30edd9e6",
             "sourceColumn": "year_month_ID",
             "summarizeBy": "none"
           }
         ],
+        "isHidden": true,
         "lineageTag": "9091ed47-1253-4f47-9b2c-f9509fb3a19e",
         "partitions": [
           {
