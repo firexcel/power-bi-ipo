@@ -2290,6 +2290,52 @@
             }
           }
         ]
+      },
+      {
+        "name": "measure_table",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "9783362d46d14fd199001987ff52ce06"
+          }
+        ],
+        "columns": [
+          {
+            "name": "measure name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "5f807aec-69b6-4b4e-9a89-1f9e88267bf5",
+            "sourceColumn": "[Measure Name]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "9dc077ed-dede-42c5-9886-a0fc165aea59",
+        "partitions": [
+          {
+            "name": "measure_table",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "",
+                "DATATABLE(",
+                "    \"measure name\", STRING,",
+                "    {",
+                "        {}",
+                "    }",
+                ")"
+              ],
+              "type": "calculated"
+            }
+          }
+        ]
       }
     ]
   }
