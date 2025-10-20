@@ -122,9 +122,10 @@
           "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
           "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"from_currency\", type text}, {\"to_currency\", type text}, {\"exchange\", type number}}),",
-          "    #\"Added Custom\" = Table.AddColumn(#\"Changed Type\", \"date_currency_ID\", each Date.ToText([date], \"YYYYMMDD\") & [to_currency])",
+          "    #\"Added Custom\" = Table.AddColumn(#\"Changed Type\", \"date_currency_ID\", each Date.ToText([date], \"YYYYMMDD\") & [to_currency]),",
+          "    #\"Filtered Rows\" = Table.SelectRows(#\"Added Custom\", each [from_currency] = \"AUD\")",
           "in",
-          "    #\"Added Custom\""
+          "    #\"Filtered Rows\""
         ],
         "kind": "m",
         "lineageTag": "b5d7aa80-aba8-42f2-9c8e-590eb2126814",
