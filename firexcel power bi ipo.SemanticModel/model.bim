@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\"]"
       }
     ],
     "culture": "en-AU",
@@ -308,6 +308,30 @@
         ],
         "kind": "m",
         "lineageTag": "0d6b011b-4078-420e-9f98-58497432a327",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_category",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = Table.NestedJoin(table_product_sub_category, {\"category_ID\"}, table_product_category, {\"category_ID\"}, \"table_product_category\", JoinKind.LeftOuter),",
+          "    #\"Expanded table_product_category\" = Table.ExpandTableColumn(Source, \"table_product_category\", {\"category_name\"}, {\"category_name\"}),",
+          "    #\"Reordered Columns\" = Table.ReorderColumns(#\"Expanded table_product_category\",{\"sub_category_ID\", \"category_ID\", \"sub_category_name\", \"category_name\"})",
+          "in",
+          "    #\"Reordered Columns\""
+        ],
+        "kind": "m",
+        "lineageTag": "c79fa127-8a2e-4242-930a-913ec6207592",
         "queryGroup": "process"
       }
     ],
