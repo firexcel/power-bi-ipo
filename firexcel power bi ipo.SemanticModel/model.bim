@@ -121,9 +121,10 @@
           "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_currency_exchange.csv\"]}[Content],",
           "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
-          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"from_currency\", type text}, {\"to_currency\", type text}, {\"exchange\", type number}})",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"date\", type date}, {\"from_currency\", type text}, {\"to_currency\", type text}, {\"exchange\", type number}}),",
+          "    #\"Added Custom\" = Table.AddColumn(#\"Changed Type\", \"date_currency_ID\", each Date.ToText([date], \"YYYYMMDD\") & [to_currency])",
           "in",
-          "    #\"Changed Type\""
+          "    #\"Added Custom\""
         ],
         "kind": "m",
         "lineageTag": "b5d7aa80-aba8-42f2-9c8e-590eb2126814",
@@ -694,6 +695,19 @@
             "lineageTag": "a50cfa3d-5233-4aea-8573-7acdd6386420",
             "sourceColumn": "exchange",
             "summarizeBy": "sum"
+          },
+          {
+            "name": "date_currency_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "02f0b2d6-8d59-450b-b4ae-aa9db7d9a0ba",
+            "sourceColumn": "date_currency_ID",
+            "summarizeBy": "none"
           }
         ],
         "lineageTag": "839d3f19-f74e-424c-b226-9eed18b9832c",
