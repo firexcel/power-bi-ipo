@@ -127,8 +127,8 @@
         },
         {
           "location": {
-            "x": 1866.2109820392745,
-            "y": 374.96119018721697
+            "x": 942.74856443527972,
+            "y": 750.24344988114808
           },
           "nodeIndex": "calendar",
           "nodeLineageTag": "dea21d2d-5351-47ff-ae57-857a9bf446c9",
@@ -136,7 +136,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 0
+          "zIndex": 10
         }
       ],
       "name": "All tables",

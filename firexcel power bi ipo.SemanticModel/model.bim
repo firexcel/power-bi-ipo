@@ -1593,10 +1593,14 @@
               {
                 "name": "UnderlyingDateTimeDataType",
                 "value": "Date"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isDateTimeCustom\":true}"
               }
             ],
             "dataType": "dateTime",
-            "formatString": "Long Date",
+            "formatString": "dd/mm/yyyy",
             "lineageTag": "606ab1b9-48c9-4d22-83bf-51d530b950c1",
             "sourceColumn": "order_date",
             "summarizeBy": "none"
@@ -1611,10 +1615,14 @@
               {
                 "name": "UnderlyingDateTimeDataType",
                 "value": "Date"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isDateTimeCustom\":true}"
               }
             ],
             "dataType": "dateTime",
-            "formatString": "Long Date",
+            "formatString": "dd/mm/yyyy",
             "lineageTag": "4c62ac6a-75ae-4c00-94f6-c21fb0524071",
             "sourceColumn": "delivery_date",
             "summarizeBy": "none"
