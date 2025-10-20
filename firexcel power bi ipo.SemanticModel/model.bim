@@ -173,9 +173,10 @@
           "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_order.csv\"]}[Content],",
           "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
-          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"order_ID\", Int64.Type}, {\"customer_ID\", Int64.Type}, {\"store_ID\", Int64.Type}, {\"order_date\", type date}, {\"delivery_date\", type date}, {\"currency_code\", type text}})",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"order_ID\", Int64.Type}, {\"customer_ID\", Int64.Type}, {\"store_ID\", Int64.Type}, {\"order_date\", type date}, {\"delivery_date\", type date}, {\"currency_code\", type text}}),",
+          "    #\"Added Custom\" = Table.AddColumn(#\"Changed Type\", \"date_currency_ID\", each Date.ToText([order_date], \"YYYYMMDD\") & [currency_code])",
           "in",
-          "    #\"Changed Type\""
+          "    #\"Added Custom\""
         ],
         "kind": "m",
         "lineageTag": "370d5d7d-f37b-4d04-af37-544655dfa652",
@@ -1645,6 +1646,19 @@
             "dataType": "string",
             "lineageTag": "f04face0-38b6-4896-b02b-3077261a5baa",
             "sourceColumn": "currency_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_currency_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "315eef78-d7b8-4002-94d1-3d6bc170056d",
+            "sourceColumn": "date_currency_ID",
             "summarizeBy": "none"
           }
         ],
