@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\"]"
       }
     ],
     "culture": "en-AU",
@@ -126,6 +126,188 @@
         ],
         "kind": "m",
         "lineageTag": "b5d7aa80-aba8-42f2-9c8e-590eb2126814",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_customer",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_customer.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"customer_ID\", Int64.Type}, {\"geo_area_ID\", Int64.Type}, {\"start_date\", type date}, {\"end_date\", type date}, {\"continent\", type text}, {\"gender\", type text}, {\"title\", type text}, {\"given_name\", type text}, {\"middle_initial\", type text}, {\"surname\", type text}, {\"stree_address\", type text}, {\"city\", type text}, {\"state\", type text}, {\"state_full\", type text}, {\"country\", type text}, {\"country_full\", type text}, {\"birthday\", type date}, {\"age\", Int64.Type}, {\"occupation\", type text}, {\"company\", type text}, {\"vehicle\", type text}, {\"latitude\", type number}, {\"longitude\", type number}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "70aeb714-d4a5-49b5-9912-1b275c5641f0",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_order",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_order.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"order_ID\", Int64.Type}, {\"customer_ID\", Int64.Type}, {\"store_ID\", Int64.Type}, {\"order_date\", type date}, {\"delivery_date\", type date}, {\"currency_code\", type text}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "370d5d7d-f37b-4d04-af37-544655dfa652",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_order_detail",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_order_detail.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"order_detail_ID\", Int64.Type}, {\"order_ID\", Int64.Type}, {\"product_ID\", Int64.Type}, {\"quantity\", Int64.Type}, {\"unit_price\", type number}, {\"net_price\", type number}, {\"unit_cost\", type number}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "e4040b93-0040-4c70-887a-bfa43e339853",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_product",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_product.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"product_ID\", Int64.Type}, {\"product_code\", Int64.Type}, {\"product_name\", type text}, {\"manufacturer\", type text}, {\"brand\", type text}, {\"color\", type text}, {\"weight_unit\", type text}, {\"weight\", type number}, {\"cost\", type number}, {\"price\", type number}, {\"sub_category\", Int64.Type}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "01c48e7b-c004-48c8-bc85-0562894fac6c",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_product_category",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_product_category.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"category_ID\", Int64.Type}, {\"category_name\", type text}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "2554a777-8bc9-44c1-87f8-514f7d1a927c",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_product_sub_category",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_product_sub_category.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"sub_category_ID\", Int64.Type}, {\"sub_category_name\", type text}, {\"category_ID\", Int64.Type}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "c71ae3a9-4fa7-43eb-a84b-148344634d53",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_store",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_store.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"store_ID\", Int64.Type}, {\"store_code\", Int64.Type}, {\"geo_area_ID\", Int64.Type}, {\"country_code\", type text}, {\"country_name\", type text}, {\"state\", type text}, {\"open_date\", type date}, {\"close_date\", type date}, {\"description\", type text}, {\"square_metres\", Int64.Type}, {\"status\", type text}})",
+          "in",
+          "    #\"Changed Type\""
+        ],
+        "kind": "m",
+        "lineageTag": "0d6b011b-4078-420e-9f98-58497432a327",
         "queryGroup": "process"
       }
     ],
