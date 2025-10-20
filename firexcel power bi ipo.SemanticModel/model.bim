@@ -2013,6 +2013,16 @@
             {
               "name": "current",
               "expression": "SELECTEDMEASURE()"
+            },
+            {
+              "name": "ytd",
+              "expression": [
+                "",
+                "CALCULATE(",
+                "    SELECTEDMEASURE(),",
+                "    DATESYTD('calendar'[date])",
+                ")"
+              ]
             }
           ]
         },
