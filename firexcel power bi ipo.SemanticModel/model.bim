@@ -2342,6 +2342,23 @@
             ],
             "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
             "lineageTag": "48a5f1bb-e2ab-44bb-8619-da4d35abcf13"
+          },
+          {
+            "name": "Budget Sales",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"currencyCulture\":\"en-US\"}"
+              }
+            ],
+            "expression": [
+              "",
+              "SUM(",
+              "    budget[budget]",
+              ")"
+            ],
+            "formatString": "\\$#,0.00;(\\$#,0.00);\\$#,0.00",
+            "lineageTag": "1348d88f-d3d5-488c-a5ab-77d485e8204c"
           }
         ],
         "partitions": [
