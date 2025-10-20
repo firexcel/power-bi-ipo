@@ -77,9 +77,11 @@
           "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_budget.csv\"]}[Content],",
           "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
-          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"country_full\", type text}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"budget\", type number}})",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"country_full\", type text}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"budget\", type number}}),",
+          "    #\"Merged Queries\" = Table.NestedJoin(#\"Changed Type\", {\"country_full\"}, table_country, {\"country_name\"}, \"table_country\", JoinKind.LeftOuter),",
+          "    #\"Expanded table_country\" = Table.ExpandTableColumn(#\"Merged Queries\", \"table_country\", {\"country_ID\"}, {\"country_ID\"})",
           "in",
-          "    #\"Changed Type\""
+          "    #\"Expanded table_country\""
         ],
         "kind": "m",
         "lineageTag": "3b4db7b2-b31f-4e9f-9c6d-8e021eb684ab",
@@ -572,6 +574,20 @@
         "fromTable": "order",
         "toColumn": "date_currency_ID",
         "toTable": "currency_exchange"
+      },
+      {
+        "name": "8faeae8f-b1fb-5807-ac5a-1ba0360e919e",
+        "fromColumn": "country_ID",
+        "fromTable": "store",
+        "toColumn": "country_ID",
+        "toTable": "country"
+      },
+      {
+        "name": "e58a4f1c-caed-f87d-d36c-ba5df039e9f1",
+        "fromColumn": "country_ID",
+        "fromTable": "budget",
+        "toColumn": "country_ID",
+        "toTable": "country"
       }
     ],
     "sourceQueryCulture": "en-AU",
@@ -646,6 +662,20 @@
             "lineageTag": "ff9317c4-55eb-40e9-81f7-3211748fec32",
             "sourceColumn": "budget",
             "summarizeBy": "sum"
+          },
+          {
+            "name": "country_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2e3fe017-03a2-498e-a7ce-719c04cb7642",
+            "sourceColumn": "country_ID",
+            "summarizeBy": "none"
           }
         ],
         "lineageTag": "3509da5a-918e-46f1-b360-0c16c88a89a0",
@@ -1168,7 +1198,7 @@
             "formatString": "0",
             "lineageTag": "01dac940-e0a0-4d82-b5d0-95beebdb995a",
             "sourceColumn": "store_code",
-            "summarizeBy": "none"
+            "summarizeBy": "sum"
           },
           {
             "name": "geo_area_ID",
@@ -1182,7 +1212,7 @@
             "formatString": "0",
             "lineageTag": "c7f0e224-c60e-49fb-88cd-b7dc70296124",
             "sourceColumn": "geo_area_ID",
-            "summarizeBy": "none"
+            "summarizeBy": "count"
           },
           {
             "name": "country_code",
@@ -1271,7 +1301,7 @@
             "formatString": "0",
             "lineageTag": "0f9f0791-11be-4315-9070-bc1fe88e5d5b",
             "sourceColumn": "square_metres",
-            "summarizeBy": "none"
+            "summarizeBy": "sum"
           },
           {
             "name": "status",
@@ -2071,7 +2101,7 @@
             "formatString": "0",
             "lineageTag": "4498f1e2-42e4-4f52-8ef3-0dc1b51dcf00",
             "sourceColumn": "country_ID",
-            "summarizeBy": "count"
+            "summarizeBy": "none"
           },
           {
             "name": "country_name",

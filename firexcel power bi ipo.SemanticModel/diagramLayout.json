@@ -140,13 +140,13 @@
         },
         {
           "location": {
-            "x": 1866.2109820392745,
-            "y": 423.12172494057404
+            "x": 0,
+            "y": 449.92760063299772
           },
           "nodeIndex": "country",
-          "nodeLineageTag": "a0e79e76-88ad-4ccf-8d69-6f6f0518d686",
+          "nodeLineageTag": "367d393e-bafa-4f1e-9dd5-322b4fc5e703",
           "size": {
-            "height": 104,
+            "height": 158.95204516946842,
             "width": 234
           },
           "zIndex": 0
