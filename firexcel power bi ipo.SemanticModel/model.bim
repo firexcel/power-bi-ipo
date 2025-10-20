@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"calendar\",\"customer\",\"store\",\"product\",\"category\",\"order\",\"order_detail\",\"table_order_calendar\",\"table_calendar_low\",\"table_calendar_high\",\"table_calendar\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"calendar\",\"customer\",\"country\",\"store\",\"product\",\"category\",\"order\",\"order_detail\",\"table_order_calendar\",\"table_calendar_low\",\"table_calendar_high\",\"table_calendar\",\"table_country\"]"
       }
     ],
     "culture": "en-AU",
@@ -306,9 +306,13 @@
           "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_store.csv\"]}[Content],",
           "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
-          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"store_ID\", Int64.Type}, {\"store_code\", Int64.Type}, {\"geo_area_ID\", Int64.Type}, {\"country_code\", type text}, {\"country_name\", type text}, {\"state\", type text}, {\"open_date\", type date}, {\"close_date\", type date}, {\"description\", type text}, {\"square_metres\", Int64.Type}, {\"status\", type text}})",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"store_ID\", Int64.Type}, {\"store_code\", Int64.Type}, {\"geo_area_ID\", Int64.Type}, {\"country_code\", type text}, {\"country_name\", type text}, {\"state\", type text}, {\"open_date\", type date}, {\"close_date\", type date}, {\"description\", type text}, {\"square_metres\", Int64.Type}, {\"status\", type text}}),",
+          "    #\"Merged Queries\" = Table.NestedJoin(#\"Changed Type\", {\"country_name\"}, table_country, {\"country_name\"}, \"table_country\", JoinKind.LeftOuter),",
+          "    #\"Expanded table_country\" = Table.ExpandTableColumn(#\"Merged Queries\", \"table_country\", {\"country_ID\"}, {\"country_ID\"}),",
+          "    #\"Reordered Columns\" = Table.ReorderColumns(#\"Expanded table_country\",{\"store_ID\", \"store_code\", \"geo_area_ID\", \"country_code\", \"country_name\", \"country_ID\", \"state\", \"open_date\", \"close_date\", \"description\", \"square_metres\", \"status\"}),",
+          "    #\"Removed Columns\" = Table.RemoveColumns(#\"Reordered Columns\",{\"country_name\"})",
           "in",
-          "    #\"Changed Type\""
+          "    #\"Removed Columns\""
         ],
         "kind": "m",
         "lineageTag": "0d6b011b-4078-420e-9f98-58497432a327",
@@ -446,6 +450,38 @@
         ],
         "kind": "m",
         "lineageTag": "94e4cb78-74df-43e4-a98c-6dc2440f34bf",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_country",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = #\"firexcel-data-source\",",
+          "    #\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\" = Source{[#\"Folder Path\"=file_path,Name=\"table_store.csv\"]}[Content],",
+          "    #\"Imported CSV\" = Csv.Document(#\"C:\\Users\\bzha3195\\Documents\\firexcel-data-source\\_table_budget csv\",[Delimiter=\",\", Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"store_ID\", Int64.Type}, {\"store_code\", Int64.Type}, {\"geo_area_ID\", Int64.Type}, {\"country_code\", type text}, {\"country_name\", type text}, {\"state\", type text}, {\"open_date\", type date}, {\"close_date\", type date}, {\"description\", type text}, {\"square_metres\", Int64.Type}, {\"status\", type text}}),",
+          "    #\"Removed Other Columns\" = Table.SelectColumns(#\"Changed Type\",{\"country_name\"}),",
+          "    #\"Removed Duplicates\" = Table.Distinct(#\"Removed Other Columns\"),",
+          "    #\"Sorted Rows\" = Table.Sort(#\"Removed Duplicates\",{{\"country_name\", Order.Ascending}}),",
+          "    #\"Added Index\" = Table.AddIndexColumn(#\"Sorted Rows\", \"Index\", 1, 1, Int64.Type),",
+          "    #\"Renamed Columns\" = Table.RenameColumns(#\"Added Index\",{{\"Index\", \"country_ID\"}}),",
+          "    #\"Reordered Columns\" = Table.ReorderColumns(#\"Renamed Columns\",{\"country_ID\", \"country_name\"})",
+          "in",
+          "    #\"Reordered Columns\""
+        ],
+        "kind": "m",
+        "lineageTag": "9a56efd4-f675-47bd-a074-b921f422d38b",
         "queryGroup": "process"
       }
     ],
@@ -1162,19 +1198,6 @@
             "summarizeBy": "none"
           },
           {
-            "name": "country_name",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ],
-            "dataType": "string",
-            "lineageTag": "6ceb6646-91a9-4154-90c1-522d2101789c",
-            "sourceColumn": "country_name",
-            "summarizeBy": "none"
-          },
-          {
             "name": "state",
             "annotations": [
               {
@@ -1261,6 +1284,20 @@
             "dataType": "string",
             "lineageTag": "0a6edb84-87e1-4adb-81e0-6db14b0565eb",
             "sourceColumn": "status",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "country_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "42e5a349-5eb4-435c-97dd-ada473c295ff",
+            "sourceColumn": "country_ID",
             "summarizeBy": "none"
           }
         ],
@@ -2001,6 +2038,65 @@
               "expression": [
                 "let",
                 "    Source = table_calendar",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "country",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "country_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4498f1e2-42e4-4f52-8ef3-0dc1b51dcf00",
+            "sourceColumn": "country_ID",
+            "summarizeBy": "count"
+          },
+          {
+            "name": "country_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "dd4b4358-b534-4d6d-b233-9f055e29d06c",
+            "sourceColumn": "country_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "367d393e-bafa-4f1e-9dd5-322b4fc5e703",
+        "partitions": [
+          {
+            "name": "country",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_country",
                 "in",
                 "    Source"
               ],
