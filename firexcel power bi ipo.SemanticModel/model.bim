@@ -2011,7 +2011,7 @@
         "calculationGroup": {
           "calculationItems": [
             {
-              "name": "Calculation item",
+              "name": "current",
               "expression": "SELECTEDMEASURE()"
             }
           ]
