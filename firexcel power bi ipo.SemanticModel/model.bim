@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"customer\",\"store\",\"product\",\"category\",\"order\",\"order_detail\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"calendar\",\"customer\",\"store\",\"product\",\"category\",\"order\",\"order_detail\",\"table_order_calendar\",\"table_calendar_low\",\"table_calendar_high\",\"table_calendar\"]"
       }
     ],
     "culture": "en-AU",
@@ -333,6 +333,116 @@
         ],
         "kind": "m",
         "lineageTag": "c79fa127-8a2e-4242-930a-913ec6207592",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_order_calendar",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = table_order,",
+          "    #\"Removed Other Columns\" = Table.SelectColumns(Source,{\"order_date\"}),",
+          "    #\"Removed Duplicates\" = Table.Distinct(#\"Removed Other Columns\")",
+          "in",
+          "    #\"Removed Duplicates\""
+        ],
+        "kind": "m",
+        "lineageTag": "c7256bd3-68e1-4253-91f4-bfc44b5f6b53",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_calendar_low",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Number"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = table_order_calendar,",
+          "    #\"Sorted Rows\" = Table.Sort(Source,{{\"order_date\", Order.Ascending}}),",
+          "    #\"Kept First Rows\" = Table.FirstN(#\"Sorted Rows\",1),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Kept First Rows\",{{\"order_date\", Int64.Type}}),",
+          "    order_date = #\"Changed Type\"{0}[order_date]",
+          "in",
+          "    order_date"
+        ],
+        "kind": "m",
+        "lineageTag": "fa411ca4-c80c-450f-82ea-2f191351de95",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_calendar_high",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Number"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = table_order_calendar,",
+          "    #\"Sorted Rows\" = Table.Sort(Source,{{\"order_date\", Order.Descending}}),",
+          "    #\"Kept First Rows\" = Table.FirstN(#\"Sorted Rows\",1),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Kept First Rows\",{{\"order_date\", Int64.Type}}),",
+          "    order_date = #\"Changed Type\"{0}[order_date]",
+          "in",
+          "    order_date"
+        ],
+        "kind": "m",
+        "lineageTag": "f290afeb-f653-4c0a-98af-afcb3a3444fb",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_calendar",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = {table_calendar_low..table_calendar_high},",
+          "    #\"Converted to Table\" = Table.FromList(Source, Splitter.SplitByNothing(), null, null, ExtraValues.Error),",
+          "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Converted to Table\",{{\"Column1\", type date}}),",
+          "    #\"Renamed Columns\" = Table.RenameColumns(#\"Changed Type\",{{\"Column1\", \"date\"}}),",
+          "    #\"Inserted Year\" = Table.AddColumn(#\"Renamed Columns\", \"Year\", each Date.Year([date]), Int64.Type),",
+          "    #\"Renamed Columns1\" = Table.RenameColumns(#\"Inserted Year\",{{\"Year\", \"year\"}}),",
+          "    #\"Inserted Month\" = Table.AddColumn(#\"Renamed Columns1\", \"Month\", each Date.Month([date]), Int64.Type),",
+          "    #\"Renamed Columns2\" = Table.RenameColumns(#\"Inserted Month\",{{\"Month\", \"month_no\"}}),",
+          "    #\"Inserted Month Name\" = Table.AddColumn(#\"Renamed Columns2\", \"Month Name\", each Date.MonthName([date]), type text),",
+          "    #\"Renamed Columns3\" = Table.RenameColumns(#\"Inserted Month Name\",{{\"Month Name\", \"month_name\"}}),",
+          "    #\"Inserted Day\" = Table.AddColumn(#\"Renamed Columns3\", \"Day\", each Date.Day([date]), Int64.Type),",
+          "    #\"Renamed Columns4\" = Table.RenameColumns(#\"Inserted Day\",{{\"Day\", \"day\"}}),",
+          "    #\"Extracted First Characters\" = Table.TransformColumns(#\"Renamed Columns4\", {{\"month_name\", each Text.Start(_, 3), type text}})",
+          "in",
+          "    #\"Extracted First Characters\""
+        ],
+        "kind": "m",
+        "lineageTag": "94e4cb78-74df-43e4-a98c-6dc2440f34bf",
         "queryGroup": "process"
       }
     ],
@@ -1727,6 +1837,111 @@
             "mode": "import",
             "source": {
               "type": "calculationGroup"
+            }
+          }
+        ]
+      },
+      {
+        "name": "calendar",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "b491fa17-2480-40e4-8b4b-15f571982b15",
+            "sourceColumn": "date",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2961395b-3188-4804-86b3-2b1c13d1d176",
+            "sourceColumn": "year",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "month_no",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "1204dabb-0f51-48ec-a7cb-ff8021e2c152",
+            "sourceColumn": "month_no",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "month_name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "0040d80b-dc4c-4ca0-a7e5-9fc897ebc549",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e61e69e8-1c72-4f09-b3dc-68817ccd6048",
+            "sourceColumn": "day",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "dea21d2d-5351-47ff-ae57-857a9bf446c9",
+        "partitions": [
+          {
+            "name": "calendar",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_calendar",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
             }
           }
         ]
