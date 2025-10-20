@@ -127,8 +127,8 @@
         },
         {
           "location": {
-            "x": 942.74856443527972,
-            "y": 750.24344988114808
+            "x": 692.11362671111874,
+            "y": 787.77167585054121
           },
           "nodeIndex": "calendar",
           "nodeLineageTag": "dea21d2d-5351-47ff-ae57-857a9bf446c9",
@@ -147,6 +147,19 @@
           "nodeLineageTag": "367d393e-bafa-4f1e-9dd5-322b4fc5e703",
           "size": {
             "height": 158.95204516946842,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 354.35959298658076,
+            "y": 835.93221060389828
+          },
+          "nodeIndex": "year_month",
+          "nodeLineageTag": "9091ed47-1253-4f47-9b2c-f9509fb3a19e",
+          "size": {
+            "height": 104,
             "width": 234
           },
           "zIndex": 0

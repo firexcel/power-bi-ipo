@@ -12,7 +12,7 @@
       },
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"calendar\",\"customer\",\"country\",\"store\",\"product\",\"category\",\"order\",\"order_detail\",\"table_order_calendar\",\"table_calendar_low\",\"table_calendar_high\",\"table_calendar\",\"table_country\"]"
+        "value": "[\"firexcel-data-source\",\"table_budget\",\"file_path\",\"table_currency_exchange\",\"table_customer\",\"table_order\",\"table_order_detail\",\"table_product\",\"table_product_category\",\"table_product_sub_category\",\"table_store\",\"table_category\",\"budget\",\"currency_exchange\",\"calendar\",\"customer\",\"country\",\"store\",\"product\",\"category\",\"order\",\"order_detail\",\"table_order_calendar\",\"table_calendar_low\",\"table_calendar_high\",\"table_calendar\",\"table_country\",\"table_year_month_budget\",\"table_year_month_calendar\",\"table_year_month\",\"year_month\"]"
       }
     ],
     "culture": "en-AU",
@@ -79,9 +79,10 @@
           "    #\"Promoted Headers\" = Table.PromoteHeaders(#\"Imported CSV\", [PromoteAllScalars=true]),",
           "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"country_full\", type text}, {\"year\", Int64.Type}, {\"month\", Int64.Type}, {\"budget\", type number}}),",
           "    #\"Merged Queries\" = Table.NestedJoin(#\"Changed Type\", {\"country_full\"}, table_country, {\"country_name\"}, \"table_country\", JoinKind.LeftOuter),",
-          "    #\"Expanded table_country\" = Table.ExpandTableColumn(#\"Merged Queries\", \"table_country\", {\"country_ID\"}, {\"country_ID\"})",
+          "    #\"Expanded table_country\" = Table.ExpandTableColumn(#\"Merged Queries\", \"table_country\", {\"country_ID\"}, {\"country_ID\"}),",
+          "    #\"Added Custom\" = Table.AddColumn(#\"Expanded table_country\", \"year_month_ID\", each Number.ToText([year]) & Number.ToText([month]))",
           "in",
-          "    #\"Expanded table_country\""
+          "    #\"Added Custom\""
         ],
         "kind": "m",
         "lineageTag": "3b4db7b2-b31f-4e9f-9c6d-8e021eb684ab",
@@ -446,9 +447,10 @@
           "    #\"Renamed Columns3\" = Table.RenameColumns(#\"Inserted Month Name\",{{\"Month Name\", \"month_name\"}}),",
           "    #\"Inserted Day\" = Table.AddColumn(#\"Renamed Columns3\", \"Day\", each Date.Day([date]), Int64.Type),",
           "    #\"Renamed Columns4\" = Table.RenameColumns(#\"Inserted Day\",{{\"Day\", \"day\"}}),",
-          "    #\"Extracted First Characters\" = Table.TransformColumns(#\"Renamed Columns4\", {{\"month_name\", each Text.Start(_, 3), type text}})",
+          "    #\"Extracted First Characters\" = Table.TransformColumns(#\"Renamed Columns4\", {{\"month_name\", each Text.Start(_, 3), type text}}),",
+          "    #\"Added Custom\" = Table.AddColumn(#\"Extracted First Characters\", \"year_month_ID\", each Number.ToText([year]) & Number.ToText([month_no]))",
           "in",
-          "    #\"Extracted First Characters\""
+          "    #\"Added Custom\""
         ],
         "kind": "m",
         "lineageTag": "94e4cb78-74df-43e4-a98c-6dc2440f34bf",
@@ -484,6 +486,75 @@
         ],
         "kind": "m",
         "lineageTag": "9a56efd4-f675-47bd-a074-b921f422d38b",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_year_month_budget",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = table_budget,",
+          "    #\"Removed Other Columns\" = Table.SelectColumns(Source,{\"year_month_ID\"})",
+          "in",
+          "    #\"Removed Other Columns\""
+        ],
+        "kind": "m",
+        "lineageTag": "7dab46a3-aa19-412d-8b85-f02f1aa6535d",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_year_month_calendar",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = table_calendar,",
+          "    #\"Removed Other Columns\" = Table.SelectColumns(Source,{\"year_month_ID\"})",
+          "in",
+          "    #\"Removed Other Columns\""
+        ],
+        "kind": "m",
+        "lineageTag": "6c127513-add2-4445-a778-c578f937553b",
+        "queryGroup": "process"
+      },
+      {
+        "name": "table_year_month",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Source = Table.Combine({table_year_month_budget, table_year_month_calendar}),",
+          "    #\"Removed Duplicates\" = Table.Distinct(Source)",
+          "in",
+          "    #\"Removed Duplicates\""
+        ],
+        "kind": "m",
+        "lineageTag": "451f650a-264d-4767-beeb-902158724d6e",
         "queryGroup": "process"
       }
     ],
@@ -588,6 +659,20 @@
         "fromTable": "budget",
         "toColumn": "country_ID",
         "toTable": "country"
+      },
+      {
+        "name": "65a2a4cd-6501-5e7e-810a-46e5842ee857",
+        "fromColumn": "year_month_ID",
+        "fromTable": "budget",
+        "toColumn": "year_month_ID",
+        "toTable": "year_month"
+      },
+      {
+        "name": "f3b48ba0-3cac-c10e-61da-93526c05b216",
+        "fromColumn": "year_month_ID",
+        "fromTable": "calendar",
+        "toColumn": "year_month_ID",
+        "toTable": "year_month"
       }
     ],
     "sourceQueryCulture": "en-AU",
@@ -675,6 +760,19 @@
             "formatString": "0",
             "lineageTag": "2e3fe017-03a2-498e-a7ce-719c04cb7642",
             "sourceColumn": "country_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year_month_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4852e385-e027-474e-b226-97b918e3cf0d",
+            "sourceColumn": "year_month_ID",
             "summarizeBy": "none"
           }
         ],
@@ -2007,7 +2105,7 @@
             "formatString": "0",
             "lineageTag": "2961395b-3188-4804-86b3-2b1c13d1d176",
             "sourceColumn": "year",
-            "summarizeBy": "none"
+            "summarizeBy": "sum"
           },
           {
             "name": "month_no",
@@ -2021,7 +2119,7 @@
             "formatString": "0",
             "lineageTag": "1204dabb-0f51-48ec-a7cb-ff8021e2c152",
             "sourceColumn": "month_no",
-            "summarizeBy": "none"
+            "summarizeBy": "sum"
           },
           {
             "name": "month_name",
@@ -2054,6 +2152,19 @@
             "formatString": "0",
             "lineageTag": "e61e69e8-1c72-4f09-b3dc-68817ccd6048",
             "sourceColumn": "day",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "year_month_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "5ecbae5f-48db-4399-8c66-f771028b0de8",
+            "sourceColumn": "year_month_ID",
             "summarizeBy": "none"
           }
         ],
@@ -2127,6 +2238,51 @@
               "expression": [
                 "let",
                 "    Source = table_country",
+                "in",
+                "    Source"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "year_month",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "year_month_ID",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c2ce09a9-d9cb-46c2-8558-459d30edd9e6",
+            "sourceColumn": "year_month_ID",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "9091ed47-1253-4f47-9b2c-f9509fb3a19e",
+        "partitions": [
+          {
+            "name": "year_month",
+            "mode": "import",
+            "queryGroup": "output",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = table_year_month",
                 "in",
                 "    Source"
               ],
